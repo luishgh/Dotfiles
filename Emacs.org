@@ -111,6 +111,8 @@
   - [[#tree-sitter][Tree-Sitter]]
   - [[#direnv][Direnv]]
   - [[#compilation-mode][Compilation Mode]]
+  - [[#problem-setting][Problem Setting]]
+    - [[#rbxel][rbx.el]]
 - [[#applications][Applications]]
   - [[#binding-prefix][Binding Prefix]]
   - [[#vterm][Vterm]]
@@ -137,7 +139,6 @@
   - [[#pomodoro-timer][Pomodoro timer]]
   - [[#calendar--diary][Calendar / Diary]]
   - [[#competitive-companion][Competitive Companion]]
-  - [[#rbx][RBX]]
 - [[#credential-management][Credential Management]]
 - [[#utility-functions][Utility Functions]]
 - [[#runtime-performance][Runtime Performance]]
@@ -449,7 +450,7 @@ This is the main section of configuration that makes Emacs usable for me. Before
 
 #+begin_src scheme
 
-  "emacs-which-key"
+  ;"emacs-which-key"
 
 #+end_src
 
@@ -1813,6 +1814,28 @@ Some small enhancements to compilation (=M-x compile=) buffers.
    :custom (ansi-color-bold-is-bright 't))
 #+end_src
 
+** Problem Setting
+
+These are the packages I use for problem setting competitive programming competitions.
+
+*** rbx.el
+[[https://github.com/luishgh/rbx.el][rbx.el]] is another package of my own, which provides Emacs integration for [[https://rbx.rsalesc.dev/]].
+
+#+begin_src emacs-lisp
+  (use-package rbx
+    :straight nil
+    :load-path "~/Projects/Code/rbx.el"
+    :commands rbx-mode
+    :bind (("C-c r" . rbx-dispatch))
+    ;:hook ((c-mode c++-mode python-base-mode latex-mode LaTeX-mode) . rbx-mode)
+    :custom
+    (rbx-testcase-layout 'below)
+    (rbx-solution-label 'trimmed)
+    :config
+    (with-eval-after-load 'evil
+      (require 'rbx-evil)))
+#+end_src
+
 * Applications
 
 ** Binding Prefix
@@ -2330,25 +2353,6 @@ Load up the configuration present in [[file:Mail.org][Mail.org]]
     (competitive-companion-setup-evil))
 #+end_src
 
-** RBX
-
-[[https://github.com/luishgh/rbx.el][rbx.el]] is another package of my own, which provides Emacs integration for [[https://rbx.rsalesc.dev/]].
-
-#+begin_src emacs-lisp
-  (use-package rbx
-    :straight nil
-    :load-path "~/Projects/Code/rbx.el"
-    :commands rbx-mode
-    :bind (("C-c r" . rbx-dispatch))
-    ;; :hook ((c-mode c++-mode python-base-mode latex-mode LaTeX-mode) . rbx-mode)
-    :custom
-    (rbx-testcase-layout 'below)
-    (rbx-solution-label 'trimmed)
-    :config
-    (with-eval-after-load 'evil
-      (require 'rbx-evil)))
-#+end_src
-
 * Credential Management
 The [[https://github.com/zx2c4/password-store/tree/master/contrib/emacs][password-store]] package permits interacting with [[https://www.passwordstore.org/][pass]] inside Emacs.
 
@@ -2373,7 +2377,7 @@ The [[https://elpa.gnu.org/packages/pinentry.html][pinentry]] package allows Gnu
 #+begin_src scheme
 
   "emacs-password-store"
-  "emacs-auth-source-pass"
+  ;"emacs-auth-source-pass"
 
 #+end_src
 

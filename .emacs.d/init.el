@@ -162,7 +162,6 @@
   :init
   (global-completion-preview-mode 1))
 
-
 (use-package orderless
   :straight t
   :init
@@ -400,7 +399,7 @@
   (add-to-list 'org-structure-template-alist '("sc" . "src scheme"))
   (add-to-list 'org-structure-template-alist '("el" . "src emacs-lisp")))
 
-  (with-eval-after-load 'ox-latex
+(with-eval-after-load 'ox-latex
     (add-to-list 'org-latex-classes
                  '("homework"
                    "\\documentclass[11pt]{article}
@@ -782,6 +781,19 @@
  :hook (compilation-filter . ansi-color-compilation-filter)
  :custom (ansi-color-bold-is-bright 't))
 
+(use-package rbx
+  :straight nil
+  :load-path "~/Projects/Code/rbx.el"
+  :commands rbx-mode
+  :bind (("C-c r" . rbx-dispatch))
+  ;:hook ((c-mode c++-mode python-base-mode latex-mode LaTeX-mode) . rbx-mode)
+  :custom
+  (rbx-testcase-layout 'below)
+  (rbx-solution-label 'trimmed)
+  :config
+  (with-eval-after-load 'evil
+    (require 'rbx-evil)))
+
 (lhgh/leader-maps
   "a" '(:ignore t :which-key "applications"))
 
@@ -1081,19 +1093,6 @@ and opens the folder in Dired."
   (competitive-companion-task-template-file "~/Documents/Maratona/templ.cpp")
   :config
   (competitive-companion-setup-evil))
-
-(use-package rbx
-  :straight nil
-  :load-path "~/Projects/Code/rbx.el"
-  :commands rbx-mode
-  :bind (("C-c r" . rbx-dispatch))
-  ;; :hook ((c-mode c++-mode python-base-mode latex-mode LaTeX-mode) . rbx-mode)
-  :custom
-  (rbx-testcase-layout 'below)
-  (rbx-solution-label 'trimmed)
-  :config
-  (with-eval-after-load 'evil
-    (require 'rbx-evil)))
 
 (use-package password-store
   :config
