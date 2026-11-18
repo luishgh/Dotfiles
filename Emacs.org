@@ -1283,12 +1283,11 @@ This snippet adds a hook to =org-mode= buffers so that any Org file in the =.dot
 #+end_src
 
 ** Projects
-I started the built-in project.el instead of projectile.
+I use the built-in project.el instead of projectile.
 
 #+begin_src emacs-lisp
   (use-package project
     :straight (:type built-in)
-    :after projectile
     :config
     (setopt xref-search-program 'ripgrep))
 #+end_src
@@ -1836,6 +1835,13 @@ These are the packages I use for problem setting competitive programming competi
       (require 'rbx-evil)))
 #+end_src
 
+*Guix Packages*
+
+#+begin_src scheme
+  "yq"
+#+end_src
+
+
 * Applications
 
 ** Binding Prefix
@@ -1962,7 +1968,7 @@ A native code alternative to =term= and =ansi-term=.
   alias edit find-file $1
   alias gs magit-status-here
   alias ffo find-file-other-window $1
-  alias pp projectile-switch-project
+  alias pp project-switch-project
 #+end_src
 
 ** File Browsing

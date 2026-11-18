@@ -563,7 +563,6 @@
 
 (use-package project
   :straight (:type built-in)
-  :after projectile
   :config
   (setopt xref-search-program 'ripgrep))
 
