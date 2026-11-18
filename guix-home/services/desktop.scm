@@ -89,6 +89,10 @@
         ;; Virtualization
         virt-manager))
 
+(define (home-desktop-files-service config)
+  (list (list ".config/dunst/dunstrc"
+              (local-file "../files/dunstrc"))))
+
 (define (home-desktop-xdg-mime-applications-service config)
   (home-xdg-mime-applications-configuration
    (default '((application/x-bittorrent . transmission.desktop)
@@ -111,6 +115,9 @@
                  (list (service-extension
                         home-profile-service-type
                         home-desktop-profile-service)
+                       (service-extension
+                        home-files-service-type
+                        home-desktop-files-service)
                        (service-extension
                         home-xdg-mime-applications-service-type
                         home-desktop-xdg-mime-applications-service)))
