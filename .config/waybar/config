@@ -1,78 +1,148 @@
+// Inspired by HANCORE-linux/waybar-themes (V2.7b)
 {
-    "modules-left": ["sway/workspaces", "sway/mode"],
-    "modules-center": ["clock" //, "custom/weather"
+    "layer": "top",
+    "position": "top",
+    "exclusive": true,
+    "reload_style_on_change": true,
+    "height": 10,
+    "margin-top": 1,
+    "margin-bottom": 2,
+
+    "modules-center": [
+        "clock",
+        "battery",
+        "sway/workspaces",
+        "sway/mode",
+        "group/group-power"
     ],
-    "modules-right": ["tray", "pulseaudio", "network", "battery", "custom/power"],
+
+    "group/group-power": {
+        "orientation": "horizontal",
+        "drawer": {
+            "click-to-reveal": true,
+            "transition-duration": 500,
+            "children-class": "not-power",
+            "transition-left-to-right": true
+        },
+        "modules": [
+            "custom/trayicon",
+            "tray",
+            "pulseaudio#output",
+            "pulseaudio#input",
+            "network",
+            "memory",
+            "cpu",
+            "custom/power"
+        ]
+    },
+
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true
+    },
 
     "sway/mode": {
-        "format": "<span style=\"italic\">{}</span>"
+        "format": "<i>{}</i>"
     },
 
-    "network": {
-        "format-wifi": "{essid} ({signalStrength}%) ",
-        "format-ethernet": "{ifname} ",
-        "format-disconnected": "", 
-        "max-length": 50,
-    },
-    "tray": {
-        "icon-size": 15,
-        "spacing": 10
-    },
     "clock": {
-        "on-click": "gnome-calendar"
+        "format": " {:%H:%M}",
+        "format-alt": " {:%H:%M %d/%m/%y}",
+        "tooltip-format": "<span>{calendar}</span>",
+        "calendar": {
+            "mode": "month",
+            "on-scroll": 1,
+            "format": {
+                "months": "<span color='#ffead3'><b>{}</b></span>",
+                "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+                "today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+            }
+        },
+        "actions": {
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
     },
+
     "battery": {
+        "interval": 5,
         "states": {
-            // "good": 95,
-            "warning": 30,
-            "critical": 15
+            "warning": 20,
+            "critical": 10
         },
         "format": "{capacity}% {icon}",
-        "format-full": "{capacity}% {icon}",
-        "format-charging": "{capacity}% ",
-        "format-plugged": "{capacity}% ",
-        "format-alt": "{time} {icon}",
-        // "format-good": "", // An empty format will hide the module
-        // "format-full": "",
-        "format-icons": ["", "", "", "", ""]
-    },
-    "network": {
-        // "interface": "wlp2*", // (Optional) To force the use of this interface
-        "format-wifi": "{essid} ({signalStrength}%) ",
-        "format-ethernet": "{ipaddr}/{cidr} ",
-        "tooltip-format": "{ifname} via {gwaddr} ",
-        "format-linked": "{ifname} (No IP) ",
-        "format-disconnected": "Disconnected ⚠",
-        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+        "format-plugged": "",
+        "format-full": "󰂅",
+        "format-icons": {
+            "charging": ["󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"],
+            "default": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+        },
+        "tooltip-format": "{timeTo}"
     },
 
-    "pulseaudio": {
-        "format": "{volume}% {icon} ",
-        "format-bluetooth": "{volume}% {icon} {format_source}",
-        "format-bluetooth-muted": " {icon} {format_source}",
-        "format-muted": "0% {icon} ",
-        "format-source": "{volume}% ",
-        "format-source-muted": "",
+    "custom/trayicon": {
+        "format": "",
+        "tooltip": false
+    },
+
+    "tray": {
+        "icon-size": 12,
+        "spacing": 5,
+        "show-passive-items": true
+    },
+
+    "pulseaudio#output": {
+        "format": "{icon}",
+        "format-muted": " off",
         "format-icons": {
-            "headphone": "",
-            "hands-free": "",
-            "headset": "",
-            "phone": "",
-            "portable": "",
-            "car": "",
-            "default": ["", "", ""]
+            "default": [""]
         },
-        "on-click": "pavucontrol"
+        "tooltip-format": "{desc}: {volume}%",
+        "max-volume": 100,
+        "scroll-step": 2,
+        "smooth-scrolling-threshold": 1,
+        "on-click": "pavucontrol",
+        "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
     },
-    "custom/weather": {
-        "exec": "~/.bin/wittr.sh",
-        "return-type": "json",
-        "format": " {} ",
-        "tooltip": true,
-        "interval": 900
+
+    "pulseaudio#input": {
+        "format": "{format_source}",
+        "format-source": "",
+        "format-source-muted": "",
+        "tooltip-format": "Mic: {source_volume}%",
+        "smooth-scrolling-threshold": 1,
+        "on-click": "pavucontrol --tab=4",
+        "on-click-right": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
+        "on-scroll-up": "pactl set-source-volume @DEFAULT_SOURCE@ +1%",
+        "on-scroll-down": "pactl set-source-volume @DEFAULT_SOURCE@ -1%"
     },
+
+    "network": {
+        "format": "{icon}",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+        "format-ethernet": "󰈀",
+        "format-linked": "󰈀",
+        "format-disconnected": "󰖪",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%, {frequency} GHz)\n{ipaddr}/{cidr}\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
+        "tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
+        "tooltip-format-disconnected": "Disconnected",
+        "interval": 3
+    },
+
+    "memory": {
+        "interval": 2,
+        "format": "{percentage}% ",
+        "tooltip-format": "{used:0.1f}GiB used of {total:0.1f}GiB"
+    },
+
+    "cpu": {
+        "interval": 2,
+        "format": "{usage}% 󰍛"
+    },
+
     "custom/power": {
-        "format": " ",
-        "on-click": "swaynag -t warning -m 'Power Menu Options' -b 'Logout' 'swaymsg exit' -b 'Restart' 'shutdown -r now' -b 'Shutdown'  'shutdown -h now' --background=#005566 --button-background=#009999 --button-border=#002b33 --border-bottom=#002b33"
-	},
+        "format": "󰐥",
+        "tooltip": false,
+        "on-click": "swaynag -t warning -m 'Power Menu Options' -b 'Logout' 'swaymsg exit' -b 'Restart' 'shutdown -r now' -b 'Shutdown' 'shutdown -h now' --background=#1b1c20 --button-background=#2a2c31 --button-border=#d8d2c4 --border-bottom=#d8d2c4 --text=#d8d2c4 --button-text=#d8d2c4"
+    }
 }

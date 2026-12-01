@@ -9,7 +9,8 @@ set $term alacritty
 set $uifont "Iosevka Aile 11"
 set $highlight #3daee9
 set $prompt #18b218
-set $menu bemenu-run --fn $uifont -b -p "▶" --tf "$prompt" --hf "$highlight" --sf "$highlight" --scf "$highlight" | xargs swaymsg exec
+# bemenu styling lives in BEMENU_OPTS (guix-home/services/sway.scm)
+set $menu bemenu-run | xargs swaymsg exec
 set $wallpaper ~/Downloads/wp10740842-babylons-fall-wallpapers.jpg
 set $lock swaylock -f -i $wallpaper -s fill
 ### Needed for xdg-desktop-portal-kde

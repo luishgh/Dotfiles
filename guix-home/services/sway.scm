@@ -16,8 +16,37 @@
                                                      (getcwd)
                                                      "/files/swaybar-command.sh")))))))
 
+;; bemenu styled after waybar (see .config/waybar/style.css): dark translucent
+;; "chips" with the cream foreground, inverted colors on the highlighted entry
+;; and a thin cream border like waybar's tooltips.
+(define %bemenu-background "#1b1c20d9")  ; @background at 85% opacity
+(define %bemenu-foreground "#d8d2c4")    ; @foreground
+(define %bemenu-solid-bg   "#1b1c20")
+(define %bemenu-warn       "#c95d0f")    ; @warn
+
+(define %bemenu-options
+  (list "--fn" "'JetBrainsMono Nerd Font Bold 9'"
+        "-p" "'▶'"
+        "-b" "-i" "-w" "--fixed-height"
+        "-H" "20" "-W" "0.5" "-B" "1" "-R" "2" "--hp" "6"
+        ;; prompt (title): inverted, like a focused workspace
+        "--tb" %bemenu-foreground "--tf" %bemenu-solid-bg
+        ;; filter, normal and alternating entries
+        "--fb" %bemenu-background "--ff" %bemenu-foreground
+        "--nb" %bemenu-background "--nf" %bemenu-foreground
+        "--ab" %bemenu-background "--af" %bemenu-foreground
+        ;; highlighted entry: inverted, like a hovered chip
+        "--hb" %bemenu-foreground "--hf" %bemenu-solid-bg
+        ;; selected (multi-select) entries
+        "--sb" %bemenu-background "--sf" %bemenu-warn
+        ;; cursor, scrollbar and border
+        "--cb" %bemenu-foreground "--cf" %bemenu-foreground
+        "--scb" %bemenu-background "--scf" %bemenu-foreground
+        "--bdr" "#d8d2c4cc"))
+
 (define (home-sway-environment-variables-service _)
-  '(("XDG_CURRENT_DESKTOP" . "sway")))
+  `(("XDG_CURRENT_DESKTOP" . "sway")
+    ("BEMENU_OPTS" . ,(string-join %bemenu-options " "))))
 
 (define home-sway-service-type
   (service-type (name 'home-sway)
