@@ -9,6 +9,7 @@
   #:use-module (gnu packages)
   #:use-module (gnu services)
   #:use-module (gnu home services syncthing)
+  #:use-module (lhgh-channel home services gitgud)
   #:use-module (guix-home services shells)
   #:use-module (guix-home services desktop)
   #:use-module (guix-home services wayland)
@@ -34,7 +35,12 @@
 		(service home-syncthing-service-type)
 
                 (service home-flatpak-service-type)
-                (service home-direnv-service-type))
+                (service home-direnv-service-type)
+
+                ;; Competitive programming
+                (service home-gitgud-service-type
+                         (home-gitgud-configuration
+                          (handle "higino"))))
           ;;home-sound-services
           %base-home-services
           )))
