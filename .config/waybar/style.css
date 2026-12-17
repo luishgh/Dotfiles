@@ -49,6 +49,7 @@ window#waybar {
 #mode,
 #clock,
 #battery,
+#custom-dnd,
 #tray,
 #custom-trayicon,
 #pulseaudio,
@@ -93,6 +94,7 @@ window#waybar {
 /* --- Hover: invert the chip --- */
 #clock:hover,
 #battery:hover,
+#custom-dnd:hover,
 #custom-trayicon:hover,
 #pulseaudio:hover,
 #network:hover,
@@ -106,6 +108,11 @@ window#waybar {
 
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
+}
+
+/* --- Do not disturb --- */
+#custom-dnd.enabled {
+    color: @warn;
 }
 
 /* --- Battery states --- */

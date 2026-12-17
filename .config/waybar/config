@@ -27,6 +27,7 @@
         "modules": [
             "custom/trayicon",
             "tray",
+            "custom/dnd",
             "pulseaudio#output",
             "pulseaudio#input",
             "network",
@@ -78,6 +79,17 @@
             "default": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
         },
         "tooltip-format": "{timeTo}"
+    },
+
+    // Do not disturb: pauses dunst. Plain-text output lines are
+    // text / tooltip / class. Signal 8 refreshes it right after a click;
+    // the interval catches changes made elsewhere (e.g. a sway binding).
+    "custom/dnd": {
+        "exec": "if [ \"$(dunstctl is-paused)\" = true ]; then printf '󰂛\\nDo not disturb: on (%s waiting)\\nenabled\\n' \"$(dunstctl count waiting)\"; else printf '󰂚\\nDo not disturb: off\\ndisabled\\n'; fi",
+        "interval": 5,
+        "signal": 8,
+        "on-click": "dunstctl set-paused toggle; pkill -RTMIN+8 waybar",
+        "on-click-right": "dunstctl history-pop"
     },
 
     "custom/trayicon": {
