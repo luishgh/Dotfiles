@@ -95,11 +95,19 @@
 
 (define (home-desktop-xdg-mime-applications-service config)
   (home-xdg-mime-applications-configuration
-   (default '((application/x-bittorrent . transmission.desktop)
+   (default '(;; Web browser
+              (text/html . firefox.desktop)
+              (application/xhtml+xml . firefox.desktop)
+              (x-scheme-handler/http . firefox.desktop)
+              (x-scheme-handler/https . firefox.desktop)
+              (x-scheme-handler/about . firefox.desktop)
+              (x-scheme-handler/unknown . firefox.desktop)
+
+              (application/x-bittorrent . transmission.desktop)
               (application/x-pdf . org.pwmt.zathura.desktop)
               (application/pdf . org.pwmt.zathura.desktop)
               (video/mp4 . mpv.desktop)
-              (x-scheme-handler/magnet torrent.desktop)))
+              (x-scheme-handler/magnet . transmission.desktop)))
    (desktop-entries
     (list (xdg-desktop-entry
            (file "transmission")
@@ -118,6 +126,9 @@
                        (service-extension
                         home-files-service-type
                         home-desktop-files-service)
+                       (service-extension
+                        home-environment-variables-service-type
+                        (const '(("BROWSER" . "firefox"))))
                        (service-extension
                         home-xdg-mime-applications-service-type
                         home-desktop-xdg-mime-applications-service)))
